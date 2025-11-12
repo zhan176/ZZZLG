@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>双十一购物狂欢节 - 智能手表与鞋子专场</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background-color: #0a3d2e;
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: #e74c3c;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #e74c3c;
+        }
+        
+        /* 横幅样式 */
+        .banner {
+            background: linear-gradient(rgba(10, 61, 46, 0.8), rgba(10, 61, 46, 0.9)), url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .banner-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .banner h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .banner p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #e74c3c;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* 商品分类导航 */
+        .category-nav {
+            background-color: white;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .category-nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        .category-nav li {
+            margin: 0 20px;
+        }
+        
+        .category-nav a {
+            color: #333;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+        
+        .category-nav a.active, .category-nav a:hover {
+            background-color: #0a3d2e;
+            color: white;
+        }
+        
+        /* 商品网格 */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .product-image {
+            height: 200px;
+            background-color: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: #e74c3c;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .product-price {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .current-price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-right: 10px;
+        }
+        
+        .original-price {
+            font-size: 16px;
+            color: #999;
+            text-decoration: line-through;
+        }
+        
+        .discount {
+            background-color: #e74c3c;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 14px;
+            margin-left: auto;
+        }
+        
+        .add-to-cart {
+            background-color: #0a3d2e;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #0d503c;
+        }
+        
+        /* 购物车样式 */
+        .cart-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+        
+        .cart-icon {
+            width: 70px;
+            height: 70px;
+            background-color: #e74c3c;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        .cart-icon i {
+            color: white;
+            font-size: 28px;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #0a3d2e;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .cart-panel {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+            padding: 20px;
+            display: none;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        
+        .cart-panel.active {
+            display: block;
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .cart-items {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+        
+        .cart-item {
+            display: flex;
+            padding: 10px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .cart-item-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-title {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price {
+            font-size: 16px;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            margin-top: 5px;
+        }
+        
+        .quantity-btn {
+            background-color: #f5f5f5;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .quantity-input {
+            width: 40px;
+            text-align: center;
+            margin: 0 5px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            padding: 2px;
+        }
+        
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 16px;
+            margin-left: 10px;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+        }
+        
+        .checkout-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .checkout-btn:hover {
+            background-color: #c0392b;
+        }
+        
+        /* 页脚样式 */
+        footer {
+            background-color: #0a3d2e;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #e74c3c;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: #e74c3c;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 20px;
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav li {
+                margin: 5px 10px;
+            }
+            
+            .banner h1 {
+                font-size: 32px;
+            }
+            
+            .banner p {
+                font-size: 16px;
+            }
+            
+            .cart-panel {
+                width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部 -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">双十一<span>狂欢</span></a>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active">首页</a></li>
+                        <li><a href="#">智能手表</a></li>
+                        <li><a href="#">鞋子</a></li>
+                        <li><a href="#">品牌专区</a></li>
+                        <li><a href="#">限时秒杀</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- 横幅 -->
+    <section class="banner">
+        <div class="container banner-content">
+            <h1>双十一购物狂欢节</h1>
+            <p>智能手表与鞋子专场，全场低至5折，满299减50，更有神秘好礼等你来拿！</p>
+            <a href="#" class="btn">立即抢购</a>
+        </div>
+    </section>
+
+    <!-- 商品分类导航 -->
+    <section class="category-nav">
+        <div class="container">
+            <ul>
+                <li><a href="#" class="active">全部商品</a></li>
+                <li><a href="#">智能手表</a></li>
+                <li><a href="#">运动鞋</a></li>
+                <li><a href="#">休闲鞋</a></li>
+                <li><a href="#">新品上市</a></li>
+                <li><a href="#">热销排行</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 商品展示 -->
+    <section class="container">
+        <div class="products-grid">
+            <!-- 商品1 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="product-badge">热销</div>
+                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="智能手表">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Apple Watch Series 8 智能手表</h3>
+                    <div class="product-price">
+                        <span class="current-price">¥2999</span>
+                        <span class="original-price">¥3999</span>
+                        <span class="discount">7.5折</span>
+                    </div>
+                    <button class="add-to-cart" data-id="1" data-name="Apple Watch Series 8" data-price="2999" data-image="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60">加入购物车</button>
+                </div>
+            </div>
+            
+            <!-- 商品2 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="product-badge">新品</div>
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="智能手表">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">华为 Watch GT 3 Pro 智能手表</h3>
+                    <div class="product-price">
+                        <span class="current-price">¥2188</span>
+                        <span class="original-price">¥2688</span>
+                        <span class="discount">8.1折</span>
+                    </div>
+                    <button class="add-to-cart" data-id="2" data-name="华为 Watch GT 3 Pro" data-price="2188" data-image="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60">加入购物车</button>
+                </div>
+            </div>
+            
+            <!-- 商品3 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="product-badge">热销</div>
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="运动鞋">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Nike Air Max 270 运动鞋</h3>
+                    <div class="product-price">
+                        <span class="current-price">¥799</span>
+                        <span class="original-price">¥1199</span>
+                        <span class="discount">6.7折</span>
+                    </div>
+                    <button class="add-to-cart" data-id="3" data-name="Nike Air Max 270" data-price="799" data-image="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60">加入购物车</button>
+                </div>
+            </div>
+            
+            <!-- 商品4 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="product-badge">新品</div>
+                    <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="运动鞋">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Adidas Ultraboost 22 跑鞋</h3>
+                    <div class="product-price">
+                        <span class="current-price">¥1099</span>
+                        <span class="original-price">¥1399</span>
+                        <span class="discount">7.9折</span>
+                    </div>
+                    <button class="add-to-cart" data-id="4" data-name="Adidas Ultraboost 22" data-price="1099" data-image="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60">加入购物车</button>
+                </div>
+            </div>
+            
+            <!-- 商品5 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="product-badge">限时</div>
+                    <img src="https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="智能手表">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">小米手环7 Pro 智能手表</h3>
+                    <div class="product-price">
+                        <span class="current-price">¥399</span>
+                        <span class="original-price">¥499</span>
+                        <span class="discount">8折</span>
+                    </div>
+                    <button class="add-to-cart" data-id="5" data-name="小米手环7 Pro" data-price="399" data-image="https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60">加入购物车</button>
+                </div>
+            </div>
+            
+            <!-- 商品6 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="product-badge">热销</div>
+                    <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="休闲鞋">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Converse Chuck Taylor 帆布鞋</h3>
+                    <div class="product-price">
+                        <span class="current-price">¥369</span>
+                        <span class="original-price">¥439</span>
+                        <span class="discount">8.4折</span>
+                    </div>
+                    <button class="add-to-cart" data-id="6" data-name="Converse Chuck Taylor" data-price="369" data-image="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60">加入购物车</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 购物车 -->
+    <div class="cart-container">
+        <div class="cart-icon" id="cartIcon">
+            <i class="fas fa-shopping-cart"></i>
+            <div class="cart-count" id="cartCount">0</div>
+        </div>
+        <div class="cart-panel" id="cartPanel">
+            <div class="cart-header">
+                <h3 class="cart-title">购物车</h3>
+                <button class="close-cart" id="closeCart">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- 购物车商品将在这里动态添加 -->
+                <div class="empty-cart-message" id="emptyCartMessage" style="text-align: center; padding: 20px; color: #999;">
+                    购物车还是空的，快去选购商品吧！
+                </div>
+            </div>
+            <div class="cart-total">
+                <span>总计:</span>
+                <span id="cartTotal">¥0</span>
+            </div>
+            <button class="checkout-btn">立即结算</button>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <ul>
+                        <li><a href="#">公司简介</a></li>
+                        <li><a href="#">品牌故事</a></li>
+                        <li><a href="#">招贤纳士</a></li>
+                        <li><a href="#">联系我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>客户服务</h3>
+                    <ul>
+                        <li><a href="#">帮助中心</a></li>
+                        <li><a href="#">售后服务</a></li>
+                        <li><a href="#">配送信息</a></li>
+                        <li><a href="#">退换货政策</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>支付方式</h3>
+                    <ul>
+                        <li><a href="#">支付宝</a></li>
+                        <li><a href="#">微信支付</a></li>
+                        <li><a href="#">银联在线</a></li>
+                        <li><a href="#">信用卡</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>关注我们</h3>
+                    <ul>
+                        <li><a href="#">微信公众号</a></li>
+                        <li><a href="#">微博</a></li>
+                        <li><a href="#">抖音</a></li>
+                        <li><a href="#">小红书</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 双十一购物狂欢节 版权所有
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 购物车功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartIcon = document.getElementById('cartIcon');
+            const cartPanel = document.getElementById('cartPanel');
+            const closeCart = document.getElementById('closeCart');
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            const emptyCartMessage = document.getElementById('emptyCartMessage');
+            
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            // 初始化购物车显示
+            updateCart();
+            
+            // 显示/隐藏购物车面板
+            cartIcon.addEventListener('click', function() {
+                cartPanel.classList.toggle('active');
+            });
+            
+            closeCart.addEventListener('click', function() {
+                cartPanel.classList.remove('active');
+            });
+            
+            // 添加商品到购物车
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    const name = this.getAttribute('data-name');
+                    const price = parseFloat(this.getAttribute('data-price'));
+                    const image = this.getAttribute('data-image');
+                    
+                    // 检查商品是否已在购物车中
+                    const existingItem = cart.find(item => item.id === id);
+                    
+                    if (existingItem) {
+                        existingItem.quantity += 1;
+                    } else {
+                        cart.push({
+                            id,
+                            name,
+                            price,
+                            image,
+                            quantity: 1
+                        });
+                    }
+                    
+                    // 保存到localStorage
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    
+                    updateCart();
+                    cartPanel.classList.add('active');
+                    
+                    // 添加动画效果
+                    this.textContent = '已添加';
+                    this.style.backgroundColor = '#e74c3c';
+                    setTimeout(() => {
+                        this.textContent = '加入购物车';
+                        this.style.backgroundColor = '#0a3d2e';
+                    }, 1000);
+                });
+            });
+            
+            // 更新购物车显示
+            function updateCart() {
+                cartItems.innerHTML = '';
+                let total = 0;
+                let count = 0;
+                
+                if (cart.length === 0) {
+                    cartItems.appendChild(emptyCartMessage);
+                } else {
+                    emptyCartMessage.style.display = 'none';
+                    
+                    cart.forEach(item => {
+                        const itemTotal = item.price * item.quantity;
+                        total += itemTotal;
+                        count += item.quantity;
+                        
+                        const cartItemElement = document.createElement('div');
+                        cartItemElement.className = 'cart-item';
+                        cartItemElement.innerHTML = `
+                            <div class="cart-item-image">
+                                <img src="${item.image}" alt="${item.name}">
+                            </div>
+                            <div class="cart-item-details">
+                                <div class="cart-item-title">${item.name}</div>
+                                <div class="cart-item-price">¥${item.price}</div>
+                                <div class="cart-item-quantity">
+                                    <button class="quantity-btn minus" data-id="${item.id}">-</button>
+                                    <input type="number" class="quantity-input" value="${item.quantity}" min="1" data-id="${item.id}">
+                                    <button class="quantity-btn plus" data-id="${item.id}">+</button>
+                                </div>
+                            </div>
+                            <button class="cart-item-remove" data-id="${item.id}">&times;</button>
+                        `;
+                        
+                        cartItems.appendChild(cartItemElement);
+                    });
+                }
+                
+                cartTotal.textContent = `¥${total.toFixed(2)}`;
+                cartCount.textContent = count;
+                
+                // 添加数量调整功能
+                const minusButtons = document.querySelectorAll('.quantity-btn.minus');
+                const plusButtons = document.querySelectorAll('.quantity-btn.plus');
+                const quantityInputs = document.querySelectorAll('.quantity-input');
+                const removeButtons = document.querySelectorAll('.cart-item-remove');
+                
+                minusButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = this.getAttribute('data-id');
+                        const item = cart.find(item => item.id === id);
+                        if (item && item.quantity > 1) {
+                            item.quantity -= 1;
+                            localStorage.setItem('cart', JSON.stringify(cart));
+                            updateCart();
+                        }
+                    });
+                });
+                
+                plusButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = this.getAttribute('data-id');
+                        const item = cart.find(item => item.id === id);
+                        if (item) {
+                            item.quantity += 1;
+                            localStorage.setItem('cart', JSON.stringify(cart));
+                            updateCart();
+                        }
+                    });
+                });
+                
+                quantityInputs.forEach(input => {
+                    input.addEventListener('change', function() {
+                        const id = this.getAttribute('data-id');
+                        const item = cart.find(item => item.id === id);
+                        if (item) {
+                            const newQuantity = parseInt(this.value);
+                            if (newQuantity > 0) {
+                                item.quantity = newQuantity;
+                                localStorage.setItem('cart', JSON.stringify(cart));
+                                updateCart();
+                            } else {
+                                this.value = item.quantity;
+                            }
+                        }
+                    });
+                });
+                
+                removeButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = this.getAttribute('data-id');
+                        cart = cart.filter(item => item.id !== id);
+                        localStorage.setItem('cart', JSON.stringify(cart));
+                        updateCart();
+                    });
+                });
+            }
+            
+            // 点击页面其他地方关闭购物车
+            document.addEventListener('click', function(event) {
+                if (!cartIcon.contains(event.target) && !cartPanel.contains(event.target)) {
+                    cartPanel.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
